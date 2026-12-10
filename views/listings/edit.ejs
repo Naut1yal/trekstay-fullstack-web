@@ -1,0 +1,73 @@
+<%layout("/layouts/boilerplate")-%>
+
+
+        <div class="row offset-2">
+            <div class="col-8">
+                <h1 class="newh1">Edit Form</h1>
+                <form id="listingForm" enctype="multipart/form-data" class="create needs-validation" method="post" action="/listing/<%=list._id%>?_method=put" novalidate>
+                    <div class="form-floating mb-3">
+                        <input required id="tit" class="form-control" type="text" name="title" value="<%=list.title%>" />
+                        <label for="tit" class="form-label">Title</label>
+                        <div class="invalid-feedback">Title is required</div>   
+                        <div class="valid-feedback">correct!</div>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <textarea required id="des" class="form-control" name="description"><%=list.description%></textarea>
+                        <label for="des" class="form-label">Description</label>
+                        <div class="invalid-feedback">description is required</div>
+                        <div class="valid-feedback">correct!</div>
+                    </div>
+
+                    <!-- Button / Small Thumbnail Trigger -->
+                    <div class="mb-3">
+                        <label class="form-label">Current Image</label><br>
+                        <button type="button" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#currentImageModal">
+                            <img src="<%= originalImgUrl %>" alt="Thumbnail" style="height: 35px; width: 50px; object-fit: cover;" class="rounded">
+                            Preview Current Image
+                        </button>
+                    </div>
+
+                    <!-- Bootstrap Modal -->
+                    <div class="modal fade" id="currentImageModal" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered modal-lg">
+                            <div class="modal-content bg-transparent border-0 shadow-none">
+                                <div class="modal-body text-center position-relative">
+                                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    <img src="<%= originalImgUrl %>" alt="Current Listing Image" class="img-fluid rounded shadow-lg">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="form-floating mb-3">
+                        <input id="img" class="form-control" type="file" name="image[url]" />
+                        <label for="img" class="form-label">Upload New Image (Optional)</label>
+                    </div>
+                    <div class="row">
+                        <div class="form-floating mb-3 col-md-4">
+                            <input required id="price" class="form-control" type="number" name="price" value="<%=list.price%>" />
+                            <label for="price" class="form-label">Price</label>
+                            <div class="invalid-feedback">price is required</div>
+                            <div class="valid-feedback">correct!</div>
+                        </div>
+                        <div class="form-floating mb-3 col-md-8">
+                            <input required id="country" class="form-control" type="text" name="country" value="<%=list.country%>" />
+                            <label for="country" class="form-label">Country</label>
+                            <div class="invalid-feedback">country is required</div>
+                            <div class="valid-feedback">correct!</div>
+                        </div>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input required id="loc" class="form-control" type="text" name="location" value="<%=list.location%>" />
+                        <label for="loc" class="form-label">Location</label>
+                        <div class="invalid-feedback">location is required</div>
+                        <div class="valid-feedback">correct!</div>
+                    </div>
+
+                    <button class="mb-4 btn btn-danger">submit</button>
+                </form>
+            </div>
+        </div>
+
+        <% block('scripts').append('<script src="/js/formHandler.js"></script>') %>

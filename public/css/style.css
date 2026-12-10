@@ -1,0 +1,210 @@
+html,body{
+font-family:'Montserrat', system-ui, -apple-system, sans-serif !important;
+  font-optical-sizing: auto ;
+  font-weight: 630 !important;
+  font-style: normal;
+  margin:0;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+}
+
+.navbar{
+    min-height:10vh;
+    background-color:white;
+    margin-bottom: .5rem;
+}
+.fa-compass{
+    color:#fe424d;
+    font-size: 2rem;
+}
+
+.nav-link{
+    color: #363232 !important;
+}
+
+.container{
+    flex:1 0 auto; /*grow shrink basis */
+}
+
+.f-info{
+    height:6rem;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap:wrap;
+    background-color: #ebebeb;
+    text-align: center;
+    flex-shrink:0;
+    
+}
+
+.f-info-links,.f-info-social,.f-info-brand{
+    width:100%;
+}
+
+.f-info-links a{
+
+    text-decoration: none;
+    color:#222222;
+}
+
+.f-info-links a:hover{
+    
+    text-decoration: underline;
+}
+
+.f-info-social a{
+    
+    text-decoration: none;
+    color:#222222;
+    font-size: 1.2rem;
+    margin:.3rem;
+}
+
+.card{
+    border:none !important;
+    margin-bottom:2rem;
+}
+
+.card-img-top,.img{
+    border-radius:1rem !important;
+    height:20rem;
+}
+
+.card-img-top:hover{
+
+    opacity:.9;
+}
+
+.card-body{
+    padding:0 !important;
+    line-height: .5;
+}
+
+.card-text{
+    font-size:16px;
+    font-weight: 400;
+}
+.show-img{
+    height:40dvh;
+}
+
+.card-img-top {
+  height: 16rem; /* Adjust to taste */
+  object-fit: cover; /* Crops the image cleanly without stretching it */
+}
+
+
+
+/* Optional image field: no green tick when empty */
+.was-validated #img:valid {
+    background-image: none;
+}
+
+
+.btned{
+    
+    display:flex;
+    justify-content:space-evenly;
+}
+
+.rform button{
+    display:flex;
+    margin-top:1rem;
+}
+
+.com{
+    margin-top:1rem;
+    width: 50rem !important;
+    height:10rem;
+}
+
+hr{
+    box-shadow:0 4px 10px 1px;
+}
+
+.bord{
+    height:18rem !important;;
+    width:19rem !important;
+    margin-bottom:1rem;
+}
+
+.dT{
+    display:inline-block;
+    font-size:x-small;
+    position:absolute;
+    right:16px;
+    top:25%;
+}
+
+.rat{
+    position:absolute;
+    left:25%;
+    top:6%;
+}
+
+.rev{
+    position:absolute;
+    left:36%;
+}
+
+.comments{
+    font-size: small;
+    font-weight: 600;
+    font-style:oblique;
+    color: gray !important;;
+}
+
+.n{
+   display: inline-block; /* Required for transform and transform-origin to work on <a> tags */
+  padding: 8px 16px;
+  margin:12px;
+  text-decoration: none;
+  /* Anchor the rotation pivot point to the bottom edge */
+  transform-origin: bottom center;
+  transition: transform 0.5s ease-in, color 0.4s ease-out;
+}
+
+.n:hover{
+     transform: scale(1.06); /* Subtle, smooth zoom without pushing other buttons */
+     /* inset | offset-x | offset-y | blur-radius | spread-radius | color */
+    
+}
+
+.labelAdjust{
+    padding-left:1.5rem!important;
+}
+
+/* for toggle switch dark / light */
+
+/* Smooth transition */
+body, .navbar, .f-info, .listing-card {
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Custom Dark Mode Overrides */
+[data-bs-theme="dark"] .navbar {
+    background-color: #181a1b !important;
+    border-bottom: 1px solid #2c3034;
+}
+
+[data-bs-theme="dark"] .nav-link,
+[data-bs-theme="dark"] .navbar-brand {
+    color: #f8f9fa !important;
+}
+
+[data-bs-theme="dark"] .f-info {
+    background-color: #181a1b;
+    color: #dee2e6;
+    border-top: 1px solid #2c3034;
+}
+
+[data-bs-theme="dark"] .f-info-links a,
+[data-bs-theme="dark"] .f-info-socials i {
+    color: #dee2e6;
+}
+
+[data-bs-theme="dark"] .listing-card .card-body {
+    color: #dee2e6;
+}

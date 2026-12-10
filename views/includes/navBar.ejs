@@ -1,0 +1,117 @@
+<nav class="navbar navbar-expand-md bg-white border-bottom sticky-top">
+  <div class="container-fluid">
+    <div class="ms-md-5">
+      <a class="navbar-brand" href="/listing"><i class="fa-solid fa-compass fa-spin fa-2xl"></i></a>
+    </div>
+
+    <!-- Trigger Modal instead of Collapse on Mobile -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="modal" data-bs-target="#navbarModal" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Desktop Links (Hidden on Mobile) -->
+    <div class="collapse navbar-collapse d-none d-md-flex">
+      <div class="navbar-nav">
+        <a class="nav-link n" href="/listing">Explore</a>
+      </div>
+
+      <!-- for desktop search -->
+      <div class="navbar-nav ms-auto me-md-5">
+        <form  class="d-flex align-items-center" role="search" action="/listing" method="get">
+          <div class="form-floating me-2">
+            <input 
+              class="form-control me-2 rounded-pill" 
+              size="40" 
+              id="floatingInputValue" 
+              name="q" 
+              type="search" 
+              placeholder="Search destinations, titles..." 
+              aria-label="Search"  
+              value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"/>
+            <label for="floatingInputValue">Search destinations, titles..</label>
+          </div>
+          
+          <!-- Max Price Input -->
+          <div class="form-floating" style="max-width: 140px;">
+            <input 
+              class="form-control rounded-pill" 
+              id="floatingPrice" 
+              name="maxPrice" 
+              type="number" 
+              min="0"
+              placeholder="Max price" 
+              aria-label="Max price"
+              value="<%= typeof maxPrice !== 'undefined' ? maxPrice : '' %>"/>
+            <label for="floatingPrice">Max Price (₹)</label>
+          </div>
+
+          <button class="btn btn-danger rounded-pill px-3 py-2" type="submit"><i class="fa-solid fa-magnifying-glass fa-float fa-sm"></i></button>
+        </form>
+      </div>
+
+      <div class="navbar-nav ms-auto me-md-5">
+        <a class="nav-link n" href="/listing/new">Add Listing</a>
+        <% if(!currUser){ %>
+          <a class="nav-link n" href="/signUp">SignUp</a>
+          <a class="nav-link n" href="/login">Login</a>
+        <% } %>
+        <% if(currUser){ %>
+          <a class="nav-link n" href="/logout">Log Out</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Navbar Modal (Matches your Image Lightbox setup) -->
+<div class="modal fade" id="navbarModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-transparent border-0 shadow-none text-center">
+      <div class="modal-body">
+        <button type="button" class="btn-close btn-close-white mb-4 bg-light p-2 rounded-circle" data-bs-dismiss="modal" aria-label="Close"></button>
+       
+        <!-- for mobile search -->
+        <div class="d-flex flex-column gap-4 fs-4 fw-semibold">
+          <form class="d-flex align-items-center" role="search" action="/listing" method="get">
+            <div class="me-2">
+              <input class="form-control rounded-pill px-2 py-2" 
+                type="search" 
+                name="q"
+                placeholder="Search destinations, titles.." 
+                aria-label="Search"
+                value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"/>
+            </div>
+
+              <!-- Max Price Input -->
+            <div class="form-floating floating-pill-sm me-2" style="max-width: 140px;">
+              <div class="me-2">
+                <input 
+                  class="form-control rounded-pill px-3"  
+                  name="maxPrice" 
+                  type="number" 
+                  min="0"
+                  placeholder="Max price (₹)" 
+                  aria-label="Max price"
+                  value="<%= typeof maxPrice !== 'undefined' ? maxPrice : '' %>"/>
+              </div>
+            </div>
+
+            <button class="btn btn-danger rounded-pill px-3 py-1" type="submit"><i class="fa-solid fa-magnifying-glass fa-sm fa-float"></i></button>
+          </form>
+        </div>
+
+        <div class="d-flex flex-column gap-3 fs-2 fw-semibold">
+          <a class="nav-link text-white" href="/listing">Explore</a>
+          <a class="nav-link text-white" href="/listing/new">Add Listing</a>
+          <% if(!currUser){ %>
+            <a class="nav-link text-white" href="/signUp">SignUp</a>
+            <a class="nav-link text-white" href="/login">Login</a>
+          <% } %>
+          <% if(currUser){ %>
+            <a class="nav-link text-white" href="/logout">Log Out</a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

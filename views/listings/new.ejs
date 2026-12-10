@@ -1,0 +1,52 @@
+<%layout("/layouts/boilerPlate")-%>
+
+
+        <div class="row offset-2">
+            <div class="col-8 ">
+                <h1 class="col-8 offset-3 mb-3">Create a New Listing</h1>
+                <form id="listingForm" class="create needs-validation" enctype="multipart/form-data" method="post" action="/listing" novalidate>
+                    <div class="form-floating mb-3">
+                        <input required id="title" class="form-control" type="text" name="title" placeholder="enter your title!" />
+                        <label for="title" class="form-label">Title</label>
+                        <div class="invalid-feedback">title is required</div>
+                        <div class="valid-feedback">correct!</div>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <textarea required id="des" class="form-control" name="description" rows="8" cols="52" placeholder="write about it!"></textarea>
+                        <label for="des" class="form-label">Description</label>
+                        <div class="invalid-feedback">description is required</div>
+                        <div class="valid-feedback">correct!</div>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input required id="img" class="form-control" type="file" name="image[url]"/>
+                        <label for="img" class="form-label">Upload-Image</label>
+                    </div>
+                    <div class="row">
+                        <div class="form-floating mb-3 col-md-4">
+                            <input required id="price" class="form-control" type="number" name="price" placeholder="enter your price" />
+                            <label for="price" class="form-label labelAdjust">Price</label>
+                            <div class="invalid-feedback">price is required</div>
+                            <div class="valid-feedback">correct!</div>
+                        </div>
+
+                        <div class="form-floating mb-3 col-md-8">
+                            <input required id="country" class="form-control" type="text" name="country" placeholder="enter your country name" />
+                            <label for="country" class="form-label labelAdjust">Country</label>
+                            <div class="invalid-feedback">country is required</div>
+                            <div class="valid-feedback">correct!</div>
+                        </div>
+
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input required id="loc" class="form-control" type="text" name="location" placeholder="enter your location" />
+                        <label for="loc" class="form-label">Location:</label>
+                        <div class="invalid-feedback">location is required</div>
+                        <div class="valid-feedback">correct!</div>
+                    </div>
+
+                    <button id="submitBtn" class="mb-4 btn btn-danger">submit</button>
+                </form>
+            </div>
+        </div>
+
+        <% block('scripts').append('<script src="/js/formHandler.js"></script>') %>

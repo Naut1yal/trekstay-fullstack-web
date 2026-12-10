@@ -1,0 +1,23 @@
+<%layout("/layouts/boilerPlate")-%>
+
+    <div class="row mt-4">
+        <div class="col-4 offset-4 mt-5">
+            <h1 class="col-6 offset-4 mb-4">Login</h1>
+            <form class="create needs-validation" method="post" action="/login" novalidate>
+                <div class="form-floating mb-3">
+                    <input required id="username" class="form-control" type="text" name="username" placeholder="UserName!" />
+                    <label for="username" class="form-label">UserName</label>
+                    <div class="invalid-feedback">required</div>
+                    <div class="valid-feedback">correct!</div>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input required id="password" class="form-control" type="password" name="password" placeholder="Create a password!" />
+                    <label for="password" class="form-label">Password</label>
+                    <div class="invalid-feedback">required</div>
+                    <div class="valid-feedback">correct!</div>
+                </div>
+                <button class="mb-4 btn btn-danger offset-5">Login</button>
+            </form>
+        </div>
+    </div>
