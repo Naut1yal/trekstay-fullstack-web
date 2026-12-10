@@ -15,7 +15,11 @@ Key Features:
     5 Search & Filtering: Dynamic search by keyword and maximum price limits.
 
     6 Reviews & Ratings: Authenticated users can leave star ratings and feedback on listings.
+
+    7 Server-Side Form Validation: Strict schema validation using (Joi) and custom middleware to sanitize and validate incoming listing and review data before hitting the database.
     
 Tech Stack: Node.js, Express.js, MongoDB, Mongoose, EJS, Bootstrap 5, Passport.js, Cloudinary, Mapbox.
 
 website link: https://trekstay-tnk6.onrender.com/listing
+
+
