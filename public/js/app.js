@@ -19,10 +19,12 @@ if(delBtn){
 
     forms.forEach(form => {
         form.addEventListener('submit', event => {
-
             if (!form.checkValidity()) {
                 event.preventDefault();
                 event.stopPropagation();
+            } else {
+                const submitBtn = form.querySelector('button[type="submit"], button:not([type])');
+                if (submitBtn) submitBtn.disabled = true;
             }
 
             form.classList.add('was-validated');

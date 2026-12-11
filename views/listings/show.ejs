@@ -1,137 +1,120 @@
-<%layout("/layouts/boilerPlate")-%>
+<% layout("/layouts/boilerPlate") -%>
 
-    <body>
-        <div class="row">
-            <div class="col-8 offset-2">
+<div class="row mt-3">
+    <!-- Responsive main container: full width on mobile, centered 8-col on large screens -->
+    <div class="col-12 col-md-10 offset-md-1 col-lg-8 offset-lg-2">
+        <h1><%= list.title %></h1>
 
-                <h1>
-                    <%=list.title%>
-                </h1>
-                <div class="card  mt-3">
+        <div class="card listing-card mt-3">
+            <img 
+                src="<%= list.image.url %>" 
+                class="card-img-top show-img zoomable-img" 
+                alt="listing_image" 
+                data-bs-toggle="modal" 
+                data-bs-target="#imageLightboxModal"
+            >
 
-                    <!-- Your existing listing image (now clickable) -->
-                    <img src="<%= list.image.url %>"
-                        class="card-img-top show-img zoomable-img"
-                        alt="listing_image"
-                        data-bs-toggle="modal"
-                        data-bs-target="#imageLightboxModal">
-
-                    <!-- Full-Screen Blurred Lightbox Modal -->
-                    <div class="modal fade" id="imageLightboxModal" tabindex="-1" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered modal-xl">
-                            <div class="modal-content bg-transparent border-0 shadow-none">
-                                <div class="modal-body text-center position-relative p-0">
-                                    <!-- Close button -->
-                                    <button type="button"
-                                            class="btn-close btn-close-white position-absolute top-0 end-0 m-3 bg-light p-2 rounded-circle"
-                                            data-bs-dismiss="modal"
-                                            aria-label="Close">
-                                    </button>
-
-                                    <!-- Full-size image -->
-                                    <img src="<%= list.image.url %>"
-                                        alt="<%= list.title %>"
-                                        class="img-fluid rounded shadow-lg"
-                                        style="max-height: 85vh; object-fit: contain;">
-                                    <p class="text-white mt-2 fw-semibold"><%= list.title %></p>
-                                </div>
-                            </div>
+            <!-- Lightbox Modal -->
+            <div class="modal fade" id="imageLightboxModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-xl">
+                    <div class="modal-content bg-transparent border-0 shadow-none">
+                        <div class="modal-body text-center position-relative p-0">
+                            <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3 bg-light p-2 rounded-circle" data-bs-dismiss="modal" aria-label="Close"></button>
+                            <img src="<%= list.image.url %>" alt="<%= list.title %>" class="img-fluid rounded shadow-lg" style="max-height: 85vh; object-fit: contain;">
+                            <p class="text-white mt-2 fw-semibold"><%= list.title %></p>
                         </div>
-                    </div>  
-
-                    <div class="card-body mb-3">
-                        <p class="card-text mb-2 "><small class="text-body-secondary lh-base">
-                                Owned by <%=list.owner.username%>
-                            </small></p>
-                    </div>
-                    <p class="card-text mb-2 "><small class="text-body-secondary lh-base">
-                                <%=list.description%>
-                            </small></p>
-                    <p class="card-text"><small class="text-body-secondary">&#8377;
-                            <%=list.price.toLocaleString("en-IN")%></small></p>
-                    <p class="card-text"><small class="text-body-secondary">
-                            <%=list.location%>
-                        </small></p>
-                    <p class="card-text"><small class="text-body-secondary">
-                            <%=list.country%>
-                        </small></p>
-                    <%if(currUser && list.owner._id.equals(currUser._id)){%>
-                    <div class="card-body btned">
-                        <a class="mb-3 btn btn-warning" href="/listing/<%=list._id%>/edit">Edit</a>
-                        <form id="delForm" method="post" action="/listing/<%=list._id%>?_method=delete">
-                            <button type="button" id="delBtn" class="btn btn-danger">Delete</button>
-                        </form>
-                    </div>
-                    <%}%>
-
-                    <hr>
-
-                    <!-- 1. Pass your token (and coordinates if you have them) to browser JS -->
-                    <script>
-                    const mapToken = "<%= process.env.MAP_TOKEN %>";
-                    const listing = <%- JSON.stringify(list) %>;
-                    </script>
-
-                    <!-- 2. Create the HTML box where the map will appear -->
-                    <div class="col-12 offset-0 mb-2">
-                    <h3>Where you'll be</h3>
-                    <div id="map" style="height: 400px; width: 100%; border-radius: 10px;"></div>
-                    </div>
-
-                    <!-- 3. Load your custom map script -->
-                    <script src="/js/map.js"></script>
-
-                    
-                    <%if(currUser){%>
-                    <hr>
-                    <form class="rform row g-3 needs-validation" novalidate method="post"
-                        action="/listing/<%=list._id%>/reviews">
-                        <div class="col-md-5">
-                            <fieldset class="starability-heartbeat">
-                                <legend>Rating</legend>
-                                <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked aria-label="No rating." />
-                                <input type="radio" id="first-rate1" name="review[rating]" value="1" />
-                                <label for="first-rate1" title="Terrible">1 star</label>
-                                <input type="radio" id="first-rate2" name="review[rating]" value="2" />
-                                <label for="first-rate2" title="Not good">2 stars</label>
-                                <input type="radio" id="first-rate3" name="review[rating]" value="3" />
-                                <label for="first-rate3" title="Average">3 stars</label>
-                                <input type="radio" id="first-rate4" name="review[rating]" value="4" />
-                                <label for="first-rate4" title="Very good">4 stars</label>
-                                <input type="radio" id="first-rate5" name="review[rating]" value="5" />
-                                <label for="first-rate5" title="Amazing">5 stars</label>
-                            </fieldset>
-
-                            <textarea placeholder="type your thoughts!" class="form-control com" name="review[comment]"
-                                required></textarea>
-                            <div class="invalid-feedback">review is required</div>
-                            <button class="btn btn-success">submit</button>
-                        </div>
-                    </form>
-                    <%}%>
-
-                    <div class="row g-3">
-                        <% for(review of list.reviews){%>                  
-                            <div class="card " style="width: 18rem;">
-                                <hr>
-                                <div class="card-header">
-                                    @<%=review.author.username%>
-                                    <p class="dT"><%=review.createdAt.toLocaleDateString("en-IN")%></p>
-                                    <%if(review.updatedAt.getTime()>review.createdAt.getTime()){%>
-                                        <p class="dT"><%=review.updatedAt.toLocaleDateString("en-IN")%></p>
-                                    <%}%>
-                                </div>
-                                <p class="starability-result rat" data-rating="<%=review.rating%>"> </p>
-                                <p class="list-group-item comments"><%=review.comment%></p>
-                                 <% if(currUser && review.author._id.equals(currUser._id)) { %>
-                                <form  method="post" action="/listing/<%=list._id%>/reviews/<%=review._id%>?_method=delete">
-                                    <button class="btn-sm btn btn-danger rev">delete</button>
-                                </form>
-                                <%}%>
-                            </div>
-                        <%}%>
                     </div>
                 </div>
             </div>
+
+            <div class="card-body mt-3 mb-3">
+                <p class="card-text mb-2"><small class="text-body-secondary lh-base">Owned by <%= list.owner.username %></small></p>
+                <p class="card-text mb-2"><small class="text-body-secondary lh-base"><%= list.description %></small></p>
+                <p class="card-text mb-2"><small class="text-body-secondary">₹ <%= list.price.toLocaleString("en-IN") %></small></p>
+                <p class="card-text mb-2"><small class="text-body-secondary"><%= list.location %></small></p>
+                <p class="card-text mb-0"><small class="text-body-secondary"><%= list.country %></small></p>
+            </div>
+
+            <% if(currUser && list.owner._id.equals(currUser._id)) { %>
+                <div class="card-body btned">
+                    <a class="btn btn-warning" href="/listing/<%= list._id %>/edit">Edit</a>
+                    <form id="delForm" method="post" action="/listing/<%= list._id %>?_method=delete">
+                        <button type="button" id="delBtn" class="btn btn-danger">Delete</button>
+                    </form>
+                </div>
+            <% } %>
         </div>
-    </body>
+
+        <hr>
+
+        <!-- Map Section -->
+        <script>
+            const mapToken = "<%= process.env.MAP_TOKEN %>";
+            const listing = <%- JSON.stringify(list) %>;
+        </script>
+
+        <div class="mb-3">
+            <h3>Where you'll be</h3>
+            <div id="map"></div>
+        </div>
+
+        <script src="/js/map.js"></script>
+
+        <!-- Review Form -->
+        <% if(currUser) { %>
+            <hr>
+            <form class="rform row g-3 needs-validation novalidate" method="post" action="/listing/<%= list._id %>/reviews">
+                <div class="col-12 col-md-10 col-lg-8">
+                    <fieldset class="starability-heartbeat">
+                        <legend>Rating</legend>
+                        <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked aria-label="No rating." />
+                        <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+                        <label for="first-rate1" title="Terrible">1 star</label>
+                        <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+                        <label for="first-rate2" title="Not good">2 stars</label>
+                        <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+                        <label for="first-rate3" title="Average">3 stars</label>
+                        <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+                        <label for="first-rate4" title="Very good">4 stars</label>
+                        <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+                        <label for="first-rate5" title="Amazing">5 stars</label>
+                    </fieldset>
+                    <textarea placeholder="Type your thoughts!" class="form-control com" name="review[comment]" required></textarea>
+                    <div class="invalid-feedback">review is required</div>
+                    <button class="btn btn-success">submit</button>
+                </div>
+            </form>
+        <% } %>
+
+        <!-- Responsive Reviews Grid -->
+        <% if(list.reviews && list.reviews.length > 0) { %>
+            <hr>
+            <div class="row g-3 mt-2 mb-4">
+                <% for(let review of list.reviews) { %>
+                    <div class="col-12 col-md-6">
+                        <div class="card review-card h-100 p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-1 mb-2">
+                                <span>@<%= review.author.username %></span>
+                                <div class="text-end">
+                                    <p class="dT mb-0"><%= review.createdAt.toLocaleDateString("en-IN") %></p>
+                                    <% if(review.updatedAt && review.createdAt && review.updatedAt.getTime() > review.createdAt.getTime()) { %>
+                                        <p class="dT mb-0"><%= review.updatedAt.toLocaleDateString("en-IN") %></p>
+                                    <% } %>
+                                </div>
+                            </div>
+                            <div class="card-body d-flex flex-column mt-1">
+                                <p class="starability-result mb-2" data-rating="<%= review.rating %>"></p>
+                                <p class="comments mb-3"><%= review.comment %></p>
+                                <% if(currUser && review.author._id.equals(currUser._id)) { %>
+                                    <form class="mt-auto" method="post" action="/listing/<%= list._id %>/reviews/<%= review._id %>?_method=delete">
+                                        <button class="btn btn-sm btn-danger">delete</button>
+                                    </form>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+        <% } %>
+    </div>
+</div>

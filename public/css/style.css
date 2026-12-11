@@ -1,186 +1,196 @@
-html,body{
-font-family:'Montserrat', system-ui, -apple-system, sans-serif !important;
-  font-optical-sizing: auto ;
-  font-weight: 630 !important;
-  font-style: normal;
-  margin:0;
-  height:100%;
-  display:flex;
-  flex-direction:column;
+html, body {
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif !important;
+    font-optical-sizing: auto;
+    font-weight: 630 !important;
+    font-style: normal;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    min-height: 100dvh; /* Adapts accurately to mobile browser address bars */
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
 }
 
-.navbar{
-    min-height:10vh;
-    background-color:white;
-    margin-bottom: .5rem;
+.navbar {
+    min-height: 10vh;
+    background-color: white;
+    margin-bottom: 0.5rem;
 }
-.fa-compass{
-    color:#fe424d;
+
+.fa-compass {
+    color: #fe424d;
     font-size: 2rem;
 }
 
-.nav-link{
+.nav-link {
     color: #363232 !important;
 }
 
-.container{
-    flex:1 0 auto; /*grow shrink basis */
+.container {
+    flex: 1 0 auto; /* grow shrink basis */
+    width: 100%;
 }
 
-.f-info{
-    height:6rem;
-    display:flex;
+footer {
+    margin-top: auto;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.f-info {
+
+    width: 100%;
+    padding: 1rem 0.5rem;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    flex-wrap:wrap;
+    gap: 0.35rem;
     background-color: #ebebeb;
     text-align: center;
-    flex-shrink:0;
-    
 }
 
-.f-info-links,.f-info-social,.f-info-brand{
-    width:100%;
+.f-info-links, .f-info-social, .f-info-brand {
+    width: 100%;
 }
 
-.f-info-links a{
-
+.f-info-links a {
     text-decoration: none;
-    color:#222222;
+    color: #222222;
+    font-size: 0.9rem;
 }
 
-.f-info-links a:hover{
-    
+.f-info-links a:hover {
     text-decoration: underline;
 }
 
-.f-info-social a{
-    
+.f-info-social a {
+    display: inline-block;
     text-decoration: none;
-    color:#222222;
-    font-size: 1.2rem;
-    margin:.3rem;
+    color: #222222;
+    font-size: 1.4rem;
+    padding: 0.25rem 0.4rem;
 }
 
-.card{
-    border:none !important;
-    margin-bottom:2rem;
+.card {
+    border: none !important;
+    margin-bottom: 2rem;
 }
 
-.card-img-top,.img{
-    border-radius:1rem !important;
-    height:20rem;
+.card-img-top, .img {
+    border-radius: 1rem !important;
+    height: 16rem; /* Crops cleanly without stretching */
+    object-fit: cover;
 }
 
-.card-img-top:hover{
-
-    opacity:.9;
+.card-img-top:hover {
+    opacity: 0.9;
 }
 
-.card-body{
-    padding:0 !important;
-    line-height: .5;
+.zoomable-img {
+    cursor: zoom-in;
 }
 
-.card-text{
-    font-size:16px;
+.show-img {
+    height: clamp(14rem, 40dvh, 26rem);
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 0 !important;
+}
+
+.card-text {
+    font-size: 16px;
     font-weight: 400;
 }
-.show-img{
-    height:40dvh;
-}
-
-.card-img-top {
-  height: 16rem; /* Adjust to taste */
-  object-fit: cover; /* Crops the image cleanly without stretching it */
-}
-
-
 
 /* Optional image field: no green tick when empty */
 .was-validated #img:valid {
     background-image: none;
 }
 
-
-.btned{
-    
-    display:flex;
-    justify-content:space-evenly;
+.btned {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
 }
 
-.rform button{
-    display:flex;
-    margin-top:1rem;
+.rform button {
+    display: flex;
+    margin-top: 1rem;
 }
 
-.com{
-    margin-top:1rem;
-    width: 50rem !important;
-    height:10rem;
+.com {
+    margin-top: 1rem;
+    width: 100%;
+    height: 8rem;
 }
 
-hr{
-    box-shadow:0 4px 10px 1px;
+hr {
+    box-shadow: 0 4px 10px 1px;
 }
 
-.bord{
-    height:18rem !important;;
-    width:19rem !important;
-    margin-bottom:1rem;
+/* Kept safe for any other pages using .bord without overflowing mobile */
+.bord {
+    width: 100% !important;
+    max-width: 19rem !important;
+    margin-bottom: 1rem;
 }
 
-.dT{
-    display:inline-block;
-    font-size:x-small;
-    position:absolute;
-    right:16px;
-    top:25%;
+/* Review Card Styling (Flexbox-friendly, no mobile overlap) */
+.review-card {
+    border: 1px solid #dee2e6 !important;
+    border-radius: 0.75rem !important;
+    margin-bottom: 0;
 }
 
-.rat{
-    position:absolute;
-    left:25%;
-    top:6%;
+.dT {
+    font-size: x-small;
+    color: gray;
 }
 
-.rev{
-    position:absolute;
-    left:36%;
-}
-
-.comments{
+.comments {
     font-size: small;
     font-weight: 600;
-    font-style:oblique;
-    color: gray !important;;
+    font-style: oblique;
+    color: gray !important;
+    word-break: break-word; /* Prevents long words from breaking layout */
 }
 
-.n{
-   display: inline-block; /* Required for transform and transform-origin to work on <a> tags */
-  padding: 8px 16px;
-  margin:12px;
-  text-decoration: none;
-  /* Anchor the rotation pivot point to the bottom edge */
-  transform-origin: bottom center;
-  transition: transform 0.5s ease-in, color 0.4s ease-out;
+.n {
+    display: inline-block; /* Required for transform and transform-origin to work on <a> tags */
+    padding: 8px 16px;
+    margin: 12px;
+    text-decoration: none;
+    /* Anchor the rotation pivot point to the bottom edge */
+    transform-origin: bottom center;
+    transition: transform 0.5s ease-in, color 0.4s ease-out;
 }
 
-.n:hover{
-     transform: scale(1.06); /* Subtle, smooth zoom without pushing other buttons */
-     /* inset | offset-x | offset-y | blur-radius | spread-radius | color */
-    
+.n:hover {
+    transform: scale(1.06); /* Subtle, smooth zoom without pushing other buttons */
 }
 
-.labelAdjust{
-    padding-left:1.5rem!important;
+.labelAdjust {
+    padding-left: 1.5rem !important;
+}
+
+/* Map responsive height */
+#map {
+    height: clamp(260px, 40vh, 360px);
+    width: 100%;
+    border-radius: 10px;
 }
 
 /* for toggle switch dark / light */
 
 /* Smooth transition */
-body, .navbar, .f-info, .listing-card {
-    transition: background-color 0.25s ease, color 0.25s ease;
+body, .navbar, .f-info, .listing-card, .review-card {
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 /* Custom Dark Mode Overrides */
@@ -201,6 +211,7 @@ body, .navbar, .f-info, .listing-card {
 }
 
 [data-bs-theme="dark"] .f-info-links a,
+[data-bs-theme="dark"] .f-info-social a,
 [data-bs-theme="dark"] .f-info-socials i {
     color: #dee2e6;
 }
@@ -208,3 +219,37 @@ body, .navbar, .f-info, .listing-card {
 [data-bs-theme="dark"] .listing-card .card-body {
     color: #dee2e6;
 }
+
+[data-bs-theme="dark"] .review-card {
+    background-color: #1e2124;
+    border-color: #343a40 !important;
+}
+
+/* Compact image & text sizing for 2-column mobile grid */
+@media (max-width: 576px) {
+    .card-img-top:not(.show-img) {
+        height: 10rem;
+    }
+
+    .card-title {
+        font-size: 0.95rem;
+    }
+
+    .card-text {
+        font-size: 0.85rem;
+    }
+}
+
+/* Responsive desktop search width & mobile modal link color */
+.desktop-search-input {
+    width: clamp(13rem, 24vw, 22rem);
+}
+
+.modal-nav-link {
+    color: #ffffff !important;
+}
+
+.modal-nav-link:hover {
+    color: #fe424d !important;
+}
+
