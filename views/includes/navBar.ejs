@@ -82,7 +82,7 @@
 
 <!-- Mobile Navbar Modal -->
 <div class="modal fade" id="navbarModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content bg-transparent border-0 shadow-none text-center">
       <div class="modal-body px-3">
         <button type="button" class="btn-close btn-close-white mb-4 bg-light p-2 rounded-circle" data-bs-dismiss="modal"
@@ -110,7 +110,7 @@
           </form>
         </div>
 
-                <div class="d-flex flex-column align-items-center gap-3 fs-2 fw-semibold">
+        <div class="d-flex flex-column align-items-center gap-3 fs-2 fw-semibold">
           <a class="nav-link modal-nav-link" href="/listing">Explore</a>
 
           <% if(!currUser){ %>
@@ -125,12 +125,12 @@
             </button>
 
             <div class="collapse w-100" id="mobileUserMenu">
-              <div class="d-flex flex-column gap-2 bg-white rounded-4 p-3 mx-auto shadow-sm fs-4" style="max-width: 260px;">
+              <div class="d-flex flex-column gap-2 bg-body-tertiary border rounded-4 p-3 mx-auto shadow fs-4" style="max-width: 260px;">
                 <a class="nav-link text-dark py-1" href="/listing/new">
                   <i class="fa-solid fa-plus text-secondary me-2"></i>Add Listing
                 </a>
                 <hr class="my-1">
-                <a class="nav-link text-danger py-1" href="/logout">
+                <a class="nav-link py-1 fw-bold" style="color: #ff4d4d !important;" href="/logout">
                   <i class="fa-solid fa-right-from-bracket me-2"></i>Log Out
                 </a>
               </div>
