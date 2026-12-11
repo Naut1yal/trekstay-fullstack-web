@@ -34,8 +34,8 @@
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com
-   cd YOUR_REPO_NAME
+   git clone https://github.com/Naut1yal/trekstay-fullstack-web.git
+   cd trekstay-fullstack-web
    ```
 
 2. **Install dependencies:**
@@ -56,6 +56,6 @@
 
 4. **Start the server:**
    ```bash
-   node app.js
+   node index.js
    ```
    Open `http://localhost:8080/listing` in your browser.
