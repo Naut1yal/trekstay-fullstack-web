@@ -5,7 +5,8 @@
     </div>
 
     <!-- Trigger Modal instead of Collapse on Mobile -->
-    <button class="navbar-toggler" type="button" data-bs-toggle="modal" data-bs-target="#navbarModal" aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button" data-bs-toggle="modal" data-bs-target="#navbarModal"
+      aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
@@ -19,45 +20,62 @@
       <div class="navbar-nav mx-auto">
         <form class="d-flex align-items-center gap-2" role="search" action="/listing" method="get">
           <div class="form-floating desktop-search-input">
-            <input 
-              class="form-control rounded-pill" 
-              id="floatingInputValue" 
-              name="q" 
-              type="search" 
-              placeholder="Search destinations, titles..." 
-              aria-label="Search"  
-              value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"/>
+            <input class="form-control rounded-pill" id="floatingInputValue" name="q" type="search"
+              placeholder="Search destinations, titles..." aria-label="Search"
+              value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>" />
             <label for="floatingInputValue">Search destinations, titles..</label>
           </div>
-          
+
           <!-- Max Price Input -->
           <div class="form-floating" style="max-width: 140px;">
-            <input 
-              class="form-control rounded-pill" 
-              id="floatingPrice" 
-              name="maxPrice" 
-              type="number" 
-              min="0"
-              placeholder="Max price" 
-              aria-label="Max price"
-              value="<%= typeof maxPrice !== 'undefined' ? maxPrice : '' %>"/>
+            <input class="form-control rounded-pill" id="floatingPrice" name="maxPrice" type="number" min="0"
+              placeholder="Max price" aria-label="Max price"
+              value="<%= typeof maxPrice !== 'undefined' ? maxPrice : '' %>" />
             <label for="floatingPrice">Max Price (₹)</label>
           </div>
 
-          <button class="btn btn-danger rounded-pill px-3 py-2" type="submit"><i class="fa-solid fa-magnifying-glass fa-float fa-sm"></i></button>
+          <button class="btn btn-danger rounded-pill px-3 py-2" type="submit"><i
+              class="fa-solid fa-magnifying-glass fa-float fa-sm"></i></button>
         </form>
       </div>
 
-      <div class="navbar-nav ms-auto me-md-4">
-        <a class="nav-link n" href="/listing/new">Add Listing</a>
+      <div class="navbar-nav ms-auto me-md-4 align-items-center gap-2">
         <% if(!currUser){ %>
+          <a class="nav-link n" href="/listing/new">Add Listing</a>
           <a class="nav-link n" href="/signUp">SignUp</a>
           <a class="nav-link n" href="/login">Login</a>
-        <% } %>
-        <% if(currUser){ %>
-          <a class="nav-link n" href="/logout">Log Out</a>
-        <% } %>
+          <% } else { %>
+            <div class="nav-item dropdown">
+              <button
+                class="btn btn-light border rounded-pill d-inline-flex align-items-center gap-2 px-3 py-1 dropdown-toggle shadow-sm"
+                type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fa-solid fa-bars text-secondary"></i>
+                <i class="fa-solid fa-circle-user text-danger fs-5"></i>
+                <span class="text-truncate fw-medium" style="max-width: 110px;">
+                  <%= currUser.username %>
+                </span>
+              </button>
+
+              <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-4 mt-2 py-2">
+                <li>
+                  <a class="dropdown-item py-2 d-flex align-items-center gap-2" href="/listing/new">
+                    <i class="fa-solid fa-plus text-secondary"></i> Add Listing
+                  </a>
+                </li>
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li>
+                  <a class="dropdown-item py-2 text-danger d-flex align-items-center gap-2" href="/logout">
+                    <i class="fa-solid fa-right-from-bracket"></i> Log Out
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <% } %>
       </div>
+
+
     </div>
   </div>
 </nav>
@@ -67,30 +85,23 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content bg-transparent border-0 shadow-none text-center">
       <div class="modal-body px-3">
-        <button type="button" class="btn-close btn-close-white mb-4 bg-light p-2 rounded-circle" data-bs-dismiss="modal" aria-label="Close"></button>
-       
+        <button type="button" class="btn-close btn-close-white mb-4 bg-light p-2 rounded-circle" data-bs-dismiss="modal"
+          aria-label="Close"></button>
+
         <!-- for mobile search -->
         <div class="d-flex flex-column gap-3 mb-4 fs-5 fw-semibold">
           <form class="d-flex flex-column gap-3" role="search" action="/listing" method="get">
             <div>
-              <input class="form-control rounded-pill px-4 py-2" 
-                type="search" 
-                name="q"
-                placeholder="Search destinations, titles.." 
-                aria-label="Search"
-                value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"/>
+              <input class="form-control rounded-pill px-4 py-2" type="search" name="q"
+                placeholder="Search destinations, titles.." aria-label="Search"
+                value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>" />
             </div>
 
             <!-- Max Price Input -->
             <div>
-              <input 
-                class="form-control rounded-pill px-4 py-2"  
-                name="maxPrice" 
-                type="number" 
-                min="0"
-                placeholder="Max price (₹)" 
-                aria-label="Max price"
-                value="<%= typeof maxPrice !== 'undefined' ? maxPrice : '' %>"/>
+              <input class="form-control rounded-pill px-4 py-2" name="maxPrice" type="number" min="0"
+                placeholder="Max price (₹)" aria-label="Max price"
+                value="<%= typeof maxPrice !== 'undefined' ? maxPrice : '' %>" />
             </div>
 
             <button class="btn btn-danger rounded-pill px-4 py-2" type="submit">
@@ -99,17 +110,35 @@
           </form>
         </div>
 
-        <div class="d-flex flex-column gap-3 fs-2 fw-semibold">
+                <div class="d-flex flex-column align-items-center gap-3 fs-2 fw-semibold">
           <a class="nav-link modal-nav-link" href="/listing">Explore</a>
-          <a class="nav-link modal-nav-link" href="/listing/new">Add Listing</a>
+
           <% if(!currUser){ %>
+            <a class="nav-link modal-nav-link" href="/listing/new">Add Listing</a>
             <a class="nav-link modal-nav-link" href="/signUp">SignUp</a>
             <a class="nav-link modal-nav-link" href="/login">Login</a>
-          <% } %>
-          <% if(currUser){ %>
-            <a class="nav-link modal-nav-link" href="/logout">Log Out</a>
+          <% } else { %>
+            <button class="btn btn-light rounded-pill px-4 py-2 fs-4 fw-semibold d-inline-flex align-items-center gap-2 shadow" type="button" data-bs-toggle="collapse" data-bs-target="#mobileUserMenu" aria-expanded="false" aria-controls="mobileUserMenu">
+              <i class="fa-solid fa-circle-user text-danger"></i>
+              <span class="text-truncate" style="max-width: 180px;"><%= currUser.username %></span>
+              <i class="fa-solid fa-chevron-down fs-6 ms-1"></i>
+            </button>
+
+            <div class="collapse w-100" id="mobileUserMenu">
+              <div class="d-flex flex-column gap-2 bg-white rounded-4 p-3 mx-auto shadow-sm fs-4" style="max-width: 260px;">
+                <a class="nav-link text-dark py-1" href="/listing/new">
+                  <i class="fa-solid fa-plus text-secondary me-2"></i>Add Listing
+                </a>
+                <hr class="my-1">
+                <a class="nav-link text-danger py-1" href="/logout">
+                  <i class="fa-solid fa-right-from-bracket me-2"></i>Log Out
+                </a>
+              </div>
+            </div>
           <% } %>
         </div>
+
+
       </div>
     </div>
   </div>
